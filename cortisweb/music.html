@@ -12,90 +12,6 @@
         href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400&family=Syne:wght@800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="music.css">
-<style>
-    /* Custom Track Widget mimicking Spotify Embed */
-    .custom-track-widget {
-        display: flex !important;
-        align-items: center !important;
-        background-color: #381010 !important; /* Dark red background */
-        border-radius: 12px !important;
-        padding: 8px 12px !important;
-        margin-bottom: 8px !important;
-        cursor: pointer;
-        transition: background-color 0.3s;
-        height: 80px;
-        box-sizing: border-box;
-    }
-    .custom-track-widget:hover {
-        background-color: #4a1515 !important;
-    }
-    .custom-track-widget.active-track {
-        background-color: #5c1a1a !important;
-    }
-    .widget-cover {
-        width: 64px;
-        height: 64px;
-        border-radius: 8px;
-        object-fit: cover;
-        margin-right: 12px;
-    }
-    .widget-info {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        line-height: 1.2;
-    }
-    .widget-title {
-        color: #fff;
-        font-weight: 700;
-        font-size: 1rem;
-        margin-bottom: 4px;
-        font-family: 'Inter', sans-serif;
-    }
-    .widget-artist {
-        color: #b3b3b3;
-        font-size: 0.8rem;
-        margin-bottom: 6px;
-    }
-    .widget-badge-container {
-        display: flex;
-    }
-    .widget-badge-full {
-        font-size: 0.65rem;
-        padding: 2px 6px;
-        border-radius: 4px;
-        background: rgba(255,255,255,0.2);
-        color: #fff;
-        font-weight: 600;
-        text-transform: uppercase;
-    }
-    .widget-actions {
-        display: flex;
-        align-items: center;
-        padding-right: 8px;
-        gap: 16px;
-    }
-    .widget-play-btn {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        background-color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: transform 0.1s;
-    }
-    .custom-track-widget:hover .widget-play-btn {
-        transform: scale(1.05);
-    }
-    .widget-play-btn svg {
-        width: 16px;
-        height: 16px;
-        fill: #381010;
-        margin-left: 2px;
-    }
-</style>
 </head>
 
 <body>
@@ -137,8 +53,7 @@
         <div class="side-text">MUSIC</div>
     </div>
 
-    <div class="music-layout"
-        style="display: flex; gap: 80px; max-width: 1200px; margin: 40px auto; padding: 0 20px; align-items: flex-start;">
+    <div class="music-layout" style="display: flex; gap: 80px; max-width: 1200px; margin: 40px auto; padding: 0 20px; align-items: flex-start;">
         <!-- Kiri: Daftar Album -->
         <div class="album-sidebar" style="display: flex; flex-direction: column; gap: 40px; flex: 0 0 400px;">
             <!-- Cover Album 1 (Atas) -->
@@ -171,36 +86,28 @@
         </div>
 
         <!-- Kanan: Playlist & Audio Player -->
-        <div class="playlist-pane" id="playlist-pane"
-            style="flex: 1; background: #111; padding: 40px; border-radius: 12px;">
-            <div id="default-msg"
-                style="text-align: center; color: #888; font-weight: 300; letter-spacing: 2px; padding: 100px 0;">
+        <div class="playlist-pane" id="playlist-pane" style="flex: 1; background: #111; padding: 40px; border-radius: 12px;">
+            <div id="default-msg" style="text-align: center; color: #888; font-weight: 300; letter-spacing: 2px; padding: 100px 0;">
                 SELECT AN ALBUM TO PLAY
             </div>
 
             <!-- CUSTOM PLAYER (Global for the right pane) -->
             <div id="custom-player" style="display: none; flex-direction: column; width: 100%; margin-bottom: 30px;">
-                <div class="media-card"
-                    style="padding: 25px 20px; border-radius: 8px; background: #111; border: 1px solid #333; height: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px;">
+                <div class="media-card" style="padding: 25px 20px; border-radius: 8px; background: #111; border: 1px solid #333; height: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px;">
                     <div class="vinyl-record" id="musicVinyl" style="margin-bottom: 5px; width: 150px; height: 150px;">
                         <img src="images/greengreenalbum.jpg" alt="Album Art" id="playerCover">
                         <div class="vinyl-hole"></div>
                     </div>
 
-                    <h3 id="playerTitle"
-                        style="margin: 0; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.5px; color: #fff; text-align: center;">
-                        CORTIS - Select a Track</h3>
+                    <h3 id="playerTitle" style="margin: 0; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.5px; color: #fff; text-align: center;">CORTIS - Song</h3>
 
                     <!-- Progress Bar -->
                     <input type="range" id="progressBar" value="0" min="0" max="100"
                         style="width: 100%; cursor: pointer; accent-color: #e60000; height: 4px; margin-bottom: 5px; background: #333; outline: none; border-radius: 2px;">
 
                     <!-- Controls Row -->
-                    <div
-                        style="width: 100%; display: flex; justify-content: center; align-items: center; margin-top: 5px;">
-                        <span id="timeDisplay"
-                            style="color: #ccc; font-size: 0.95rem; font-family: monospace; letter-spacing: 1px; font-weight: bold;">0:00
-                            / 0:00</span>
+                    <div style="width: 100%; display: flex; justify-content: center; align-items: center; margin-top: 5px;">
+                        <span id="timeDisplay" style="color: #ccc; font-size: 0.95rem; font-family: monospace; letter-spacing: 1px; font-weight: bold;">0:00 / 0:00</span>
                     </div>
                     <audio id="globalAudioPlayer" style="display: none;"></audio>
                 </div>
@@ -208,132 +115,87 @@
 
             <!-- Playlist Album 1 -->
             <div class="tracklist-container" id="tracklist-album1" style="display: none;">
-                <h3 style="margin-top: 0; color: #fff; font-family: 'Syne', sans-serif; letter-spacing: 1px;">GREENGREEN
-                    - TRACKS</h3>
+                <h3 style="margin-top: 0; color: #fff; font-family: 'Syne', sans-serif; letter-spacing: 1px;">GREENGREEN - TRACKS</h3>
                 <div class="track-list-header">
                     <div class="col-num">#</div>
                     <div class="col-title">Title</div>
                     <div class="col-dur">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                            <path
-                                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z" />
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/>
                         </svg>
                     </div>
                 </div>
                 <ol class="track-list-new">
-                                        <li class="custom-track-widget active-track" data-num="1" onclick="playCustomSong('musics/redred.mp3', 'REDRED', this)">
-                        <img src="images/greengreenalbum.jpg" class="widget-cover" alt="Cover">
-                        <div class="widget-info">
-                            <div class="widget-title">REDRED</div>
-                            <div class="widget-artist">CORTIS</div>
-                            <div class="widget-badge-container"><span class="widget-badge-full">Full</span></div>
-                        </div>
-                        <div class="widget-actions">
-                            <div class="widget-play-btn">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
+                    <li class="active-track" data-num="1" onclick="playCustomSong('audio/populer1.mp3', 'GREENGREEN', this)">
+                        <div class="col-num"><span class="play-icon">▶</span></div>
+                        <div class="col-title">GREENGREEN</div>
+                        <div class="col-dur">3:42</div>
                     </li>
-                                        <li class="custom-track-widget" data-num="2" onclick="playCustomSong('musics/acai.mp3', 'ACAI', this)">
-                        <img src="images/greengreenalbum.jpg" class="widget-cover" alt="Cover">
-                        <div class="widget-info">
-                            <div class="widget-title">ACAI</div>
-                            <div class="widget-artist">CORTIS</div>
-                            <div class="widget-badge-container"><span class="widget-badge-full">Full</span></div>
-                        </div>
-                        <div class="widget-actions">
-                            <div class="widget-play-btn">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
+                    <li data-num="2" onclick="playCustomSong('audio/populer2.mp3', 'Motto', this)">
+                        <div class="col-num"><span class="track-num">2</span></div>
+                        <div class="col-title">Motto</div>
+                        <div class="col-dur">4:15</div>
                     </li>
-                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: block;">
-                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7diH1qnFziArYzynk3vkr6?utm_source=generator" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <li data-num="3" onclick="playCustomSong('audio/populer3.mp3', 'Love is Here', this)">
+                        <div class="col-num"><span class="track-num">3</span></div>
+                        <div class="col-title">Love is Here</div>
+                        <div class="col-dur">3:28</div>
                     </li>
-                                        <li class="custom-track-widget" data-num="4" onclick="playCustomSong('musics/blue_lips.mp3', 'Blue Lips', this)">
-                        <img src="images/greengreenalbum.jpg" class="widget-cover" alt="Cover">
-                        <div class="widget-info">
-                            <div class="widget-title">Blue Lips</div>
-                            <div class="widget-artist">CORTIS</div>
-                            <div class="widget-badge-container"><span class="widget-badge-full">Full</span></div>
-                        </div>
-                        <div class="widget-actions">
-                            <div class="widget-play-btn">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
+                    <li data-num="4" onclick="playCustomSong('audio/populer4.mp3', 'SHOOT (Firecracker)', this)">
+                        <div class="col-num"><span class="track-num">4</span></div>
+                        <div class="col-title">SHOOT (Firecracker)</div>
+                        <div class="col-dur">2:58</div>
                     </li>
-                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: block;">
-                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2vKNzC9T3kdU2JECcvob3V?utm_source=generator" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                    </li>
-                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: block;">
-                        <!-- Placeholder embed for Wassup until link is provided -->
-                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7diH1qnFziArYzynk3vkr6?utm_source=generator" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <li data-num="5" onclick="playCustomSong('audio/populer1.mp3', 'ME+YOU', this)">
+                        <div class="col-num"><span class="track-num">5</span></div>
+                        <div class="col-title">ME+YOU</div>
+                        <div class="col-dur">3:10</div>
                     </li>
                 </ol>
             </div>
 
             <!-- Playlist Album 2 -->
             <div class="tracklist-container" id="tracklist-album2" style="display: none;">
-                <h3 style="margin-top: 0; color: #fff; font-family: 'Syne', sans-serif; letter-spacing: 1px;">COLOR
-                    OUTSIDE THE LINES - TRACKS</h3>
+                <h3 style="margin-top: 0; color: #fff; font-family: 'Syne', sans-serif; letter-spacing: 1px;">COLOR OUTSIDE THE LINES - TRACKS</h3>
                 <div class="track-list-header">
                     <div class="col-num">#</div>
                     <div class="col-title">Title</div>
                     <div class="col-dur">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                            <path
-                                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z" />
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/>
                         </svg>
                     </div>
                 </div>
                 <ol class="track-list-new">
-                                        <li class="custom-track-widget active-track" data-num="1" onclick="playCustomSong(`musics/CORTIS (코르티스) 'GO!'.mp3`, 'GO!', this)">
-                        <img src="images/whatyouwantalbum.jpg" class="widget-cover" alt="Cover">
-                        <div class="widget-info">
-                            <div class="widget-title">GO!</div>
-                            <div class="widget-artist">CORTIS</div>
-                            <div class="widget-badge-container"><span class="widget-badge-full">Full</span></div>
-                        </div>
-                        <div class="widget-actions">
-                            <div class="widget-play-btn">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
+                    <li class="active-track" data-num="1" onclick="playCustomSong('audio/populer1.mp3', 'REDRED', this)">
+                        <div class="col-num"><span class="play-icon">▶</span></div>
+                        <div class="col-title">REDRED</div>
+                        <div class="col-dur">3:21</div>
                     </li>
-                                        <li class="custom-track-widget" data-num="2" onclick="playCustomSong(`musics/CORTIS (코르티스) 'What You Want'.mp3`, 'What You Want', this)">
-                        <img src="images/whatyouwantalbum.jpg" class="widget-cover" alt="Cover">
-                        <div class="widget-info">
-                            <div class="widget-title">What You Want</div>
-                            <div class="widget-artist">CORTIS</div>
-                            <div class="widget-badge-container"><span class="widget-badge-full">Full</span></div>
-                        </div>
-                        <div class="widget-actions">
-                            <div class="widget-play-btn">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
+                    <li data-num="2" onclick="playCustomSong('musics/CORT.mp3', 'GO!', this)">
+                        <div class="col-num"><span class="track-num">2</span></div>
+                        <div class="col-title">GO!</div>
+                        <div class="col-dur">3:45</div>
                     </li>
-                                        <li class="custom-track-widget" data-num="3" onclick="playCustomSong('musics/FaSHioN.mp3', 'FaSHioN', this)">
-                        <img src="images/whatyouwantalbum.jpg" class="widget-cover" alt="Cover">
-                        <div class="widget-info">
-                            <div class="widget-title">FaSHioN</div>
-                            <div class="widget-artist">CORTIS</div>
-                            <div class="widget-badge-container"><span class="widget-badge-full">Full</span></div>
-                        </div>
-                        <div class="widget-actions">
-                            <div class="widget-play-btn">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
+                    <li data-num="3" onclick="playCustomSong('audio/populer3.mp3', 'FaSHioN', this)">
+                        <div class="col-num"><span class="track-num">3</span></div>
+                        <div class="col-title">FaSHioN</div>
+                        <div class="col-dur">2:50</div>
                     </li>
-                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: block;">
-                        <!-- Placeholder embed for JoyRide -->
-                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7diH1qnFziArYzynk3vkr6?utm_source=generator" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <li data-num="4" onclick="playCustomSong('audio/populer4.mp3', 'ACAI', this)">
+                        <div class="col-num"><span class="track-num">4</span></div>
+                        <div class="col-title">ACAI</div>
+                        <div class="col-dur">4:02</div>
                     </li>
-                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: block;">
-                        <!-- Placeholder embed for Lullaby -->
-                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2vKNzC9T3kdU2JECcvob3V?utm_source=generator" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <li data-num="5" onclick="playCustomSong('audio/populer1.mp3', 'TNT', this)">
+                        <div class="col-num"><span class="track-num">5</span></div>
+                        <div class="col-title">TNT</div>
+                        <div class="col-dur">3:18</div>
+                    </li>
+                    <li data-num="6" onclick="playCustomSong(`musics/CORTIS (코르티스) 'What You Want'.mp3`, 'What You Want', this)">
+                        <div class="col-num"><span class="track-num">6</span></div>
+                        <div class="col-title">What You Want</div>
+                        <div class="col-dur">3:55</div>
                     </li>
                 </ol>
             </div>
@@ -349,14 +211,13 @@
                     class="footer-icon" style="filter: none;"> TIKTOK</span>
             <span style="display: flex; align-items: center; gap: 8px;"><img src="images/x.png" alt="X"
                     class="footer-icon" style="filter: none;"> X</span>
-            <a href="https://www.youtube.com/@HYBELABELS" target="_blank"
-                style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; transition: opacity 0.2s;"
-                onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+            <a href="https://www.youtube.com/@HYBELABELS" target="_blank" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
                 <img src="images/Youtube.png" alt="Youtube" class="footer-icon" style="filter: none;"> YOUTUBE
             </a>
         </div>
         <div class="footer-bottom">
-            &copy; 2024 CORTIS OFFICIAL. PRIVACY | CONTACT
+            &copy; 2024 CORTIS OFFICIAL. PRIVACY | CONTACT | <a href="https://www.flaticon.com/free-icons/instagram"
+                title="instagram icons"></a>
         </div>
     </footer>
 
@@ -392,7 +253,7 @@
         const timeTxt = document.getElementById('timeDisplay');
         const prog = document.getElementById('progressBar');
 
-        if (gAudio) {
+        if(gAudio) {
             gAudio.addEventListener('loadedmetadata', () => {
                 timeTxt.textContent = `0:00 / ${formatTime(gAudio.duration)}`;
                 prog.max = gAudio.duration;
@@ -406,9 +267,9 @@
             });
             gAudio.addEventListener('ended', () => {
                 vinyl.style.animationPlayState = 'paused';
-                const activeSvg = document.querySelector('.active-track .widget-play-btn svg');
-                if (activeSvg) {
-                    activeSvg.innerHTML = '<path d="M8 5v14l11-7z"/>';
+                const activeIcon = document.querySelector('.active-track .play-icon');
+                if (activeIcon) {
+                    activeIcon.innerText = '▶';
                 }
             });
         }
@@ -418,9 +279,9 @@
             document.getElementById('custom-player').style.display = 'flex';
             document.getElementById('tracklist-album1').style.display = 'none';
             document.getElementById('tracklist-album2').style.display = 'none';
-
+            
             document.getElementById('tracklist-' + albumId).style.display = 'block';
-
+            
             // Perbarui gambar Vinyl sesuai album
             if (albumId === 'album1') {
                 document.getElementById('playerCover').src = 'images/greengreenalbum.jpg';
@@ -438,13 +299,13 @@
                 if (gAudio.paused) {
                     gAudio.play();
                     vinyl.style.animationPlayState = 'running';
-                    const svg = element.querySelector('.widget-play-btn svg');
-                    if (svg) svg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+                    const icon = element.querySelector('.play-icon');
+                    if (icon) icon.innerText = '⏸';
                 } else {
                     gAudio.pause();
                     vinyl.style.animationPlayState = 'paused';
-                    const svg = element.querySelector('.widget-play-btn svg');
-                    if (svg) svg.innerHTML = '<path d="M8 5v14l11-7z"/>';
+                    const icon = element.querySelector('.play-icon');
+                    if (icon) icon.innerText = '▶';
                 }
                 return; // Do not reset the whole list UI
             }
@@ -452,24 +313,28 @@
             // If a new song was clicked
             currentPlayingSrc = src;
             gAudio.src = src;
-            document.getElementById('playerTitle').innerText = "CORTIS - " + title;
+            document.getElementById('playerTitle').innerText = title;
             gAudio.play();
             vinyl.style.animationPlayState = 'running';
 
             // Reset list
-            document.querySelectorAll('.custom-track-widget').forEach(item => {
+            document.querySelectorAll('.track-list-new li').forEach(item => {
                 item.classList.remove('active-track');
-                const svg = item.querySelector('.widget-play-btn svg');
-                if (svg) {
-                    svg.innerHTML = '<path d="M8 5v14l11-7z"/>';
+                const colNum = item.querySelector('.col-num');
+                if (colNum) {
+                    const firstChild = colNum.firstElementChild;
+                    if(firstChild && firstChild.classList.contains('play-icon')) {
+                        const num = item.getAttribute('data-num') || '*';
+                        firstChild.outerHTML = `<span class="track-num">${num}</span>`;
+                    }
                 }
             });
 
             // Set current
             element.classList.add('active-track');
-            const svg = element.querySelector('.widget-play-btn svg');
-            if (svg) {
-                svg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+            const colNum = element.querySelector('.col-num');
+            if (colNum) {
+                colNum.innerHTML = `<span class="play-icon">⏸</span>`;
             }
         }
     </script>
