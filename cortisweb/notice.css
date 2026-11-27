@@ -1,4 +1,6 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -20,7 +22,8 @@ body.no-scroll {
     max-width: 100%;
     background-color: #000000;
     border: none;
-    padding: 90px 5% 30px 5%; /* Tambahkan padding top 90px agar tidak tertutup header fixed */
+    padding: 90px 5% 30px 5%;
+    /* Tambahkan padding top 90px agar tidak tertutup header fixed */
     box-shadow: none;
     box-sizing: border-box;
 }
@@ -29,12 +32,12 @@ body.no-scroll {
 header {
     background-color: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(10px);
-    display: flex; 
+    display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 10px 40px;
     height: 60px;
-    position: fixed; 
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
@@ -61,7 +64,7 @@ header {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    overflow: hidden; 
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -70,12 +73,12 @@ header {
 .profile-logo img {
     width: 100%;
     height: 100%;
-    object-fit: cover; 
+    object-fit: cover;
 }
 
 .nav-menu {
     display: flex;
-    gap: 25px; 
+    gap: 25px;
 }
 
 .nav-menu a {
@@ -231,7 +234,8 @@ header {
     transition: all 0.2s;
 }
 
-.cat-btn:hover, .cat-btn.active {
+.cat-btn:hover,
+.cat-btn.active {
     background-color: #fff;
     color: #000;
     transform: translate(-1px, -1px);
@@ -461,9 +465,11 @@ footer {
         grid-template-columns: 1fr;
         gap: 20px;
     }
+
     .notice-left {
         /* Grid changes layout to single column */
     }
+
     .notice-main-title {
         position: static;
         font-size: 3em;
@@ -473,38 +479,49 @@ footer {
     }
 }
 
-@media (max-width: 768px) {
-    .side-indicator { display: none; }
+@media (max-width: 1024px) {
+    .side-indicator {
+        display: none;
+    }
+
     .filter-bar {
         grid-template-columns: 1fr;
         align-items: stretch;
     }
+
     .search-wrapper {
         max-width: none;
     }
+
     .category-buttons {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
     }
+
     .category-buttons button {
         text-align: center;
         padding: 8px 5px;
         font-size: 0.75em;
     }
+
     .notice-header {
         grid-template-columns: 40px 1fr auto;
         gap: 10px;
     }
+
     .notice-number {
         font-size: 0.95em;
     }
+
     .notice-title {
         font-size: 1em;
     }
+
     .notice-body {
         padding-left: 50px;
     }
+
     .notice-item.expanded .notice-body {
         padding-left: 50px;
     }
@@ -513,7 +530,7 @@ footer {
 /* =======================================
    RESPONSIVE HEADER UNTUK DEVICE TABLET (Lebar layar di bawah 768px)
    ======================================= */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
     header {
         padding: 10px 20px;
     }
@@ -539,11 +556,11 @@ footer {
         transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         z-index: 15;
     }
-    
+
     .nav-menu.active {
         right: 0;
     }
-    
+
     .nav-menu a {
         font-size: 28px;
         font-weight: 700;
@@ -565,11 +582,11 @@ footer {
     .menu-toggle.active .bar:nth-child(1) {
         transform: translateY(8px) rotate(45deg);
     }
-    
+
     .menu-toggle.active .bar:nth-child(2) {
         opacity: 0;
     }
-    
+
     .menu-toggle.active .bar:nth-child(3) {
         transform: translateY(-8px) rotate(-45deg);
     }
@@ -583,6 +600,7 @@ footer {
         font-size: 22px;
     }
 }
+
 /* --- Dropdown Menu --- */
 .dropdown {
     position: relative;
@@ -603,7 +621,7 @@ footer {
     background: rgba(10, 10, 10, 0.95);
     min-width: 100%;
     white-space: nowrap;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.5);
     z-index: 100;
     flex-direction: column;
     padding: 5px 0;
@@ -617,10 +635,10 @@ footer {
 .dropdown-content::before {
     content: '';
     position: absolute;
-    top: -25px;
+    top: -10px;
     left: -20px;
     right: -20px;
-    height: 25px;
+    height: 10px;
     background: transparent;
 }
 
@@ -652,7 +670,9 @@ footer {
 @media screen and (max-width: 1024px) {
     .dropdown {
         flex-direction: column;
+        height: auto;
     }
+
     .dropdown-content {
         position: relative;
         visibility: visible;
@@ -666,10 +686,9 @@ footer {
         background-color: transparent;
         margin-top: 5px;
     }
+
     .dropdown-content a {
         font-size: 20px !important;
         padding: 5px 20px !important;
     }
 }
-
-

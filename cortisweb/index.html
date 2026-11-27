@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cortis</title>
-    <!-- Mengambil font Oswald agar mirip dengan jenis font di gambar -->
+    <!-- Load Oswald font to match the image font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -54,11 +54,11 @@
         <div class="side-text">HOME</div>
     </div>
 
-    <!-- Konten Utama -->
+    <!-- Main Content -->
     <main>
         <div class="main">
             <div class="hero-content">
-                <!-- Judul Utama -->
+                <!-- Main Title -->
                 <h1 class="main-title">CORTIS</h1>
                 <p class="hero-tagline">YOUTH IS TOO WILD TO STAY<br>INSIDE THE LINES.</p>
                 <p class="hero-desc">
@@ -66,19 +66,31 @@
                     own unfiltered truth.
                 </p>
 
-                <!-- Tombol Aksi -->
+                <!-- Action Button -->
                 <a href="about.html" class="bio-btn">SEE THEIR BIO</a>
             </div>
         </div>
         <div class="scroll-content-area">
 
-            <!-- AREA SELEPAS SCROLL: MUSIC & VIDEO SECTION -->
+            <!-- UPCOMING TOUR BANNER -->
+            <div class="tour-banner" style="max-width: 1200px; width: 100%; margin: 0 auto 40px auto; background: linear-gradient(135deg, #e60000 0%, #990000 100%); color: white; padding: 30px 40px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 10px 30px rgba(230, 0, 0, 0.2);">
+                <div>
+                    <span style="display: inline-block; background: #fff; color: #e60000; font-size: 0.75rem; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px; letter-spacing: 1px;">UPCOMING TOUR</span>
+                    <h2 style="margin: 0; font-family: 'Syne', sans-serif; font-size: 1.8rem; letter-spacing: 1px; text-transform: uppercase;">Tokyo, Japan</h2>
+                    <p style="margin: 5px 0 0 0; font-size: 1.05rem; opacity: 0.9; font-weight: 300;">World Tour: "The First Chapter" &nbsp;|&nbsp; Aug 21 &nbsp;|&nbsp; Tokyo Dome</p>
+                </div>
+                <a href="jadwal_konser.html" style="background: white; color: #e60000; padding: 14px 28px; text-decoration: none; font-weight: bold; border-radius: 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.1)'">Get Tickets</a>
+            </div>
+            <!-- AREA AFTER SCROLL: MUSIC & VIDEO SECTION -->
             <div class="media-section">
-                <!-- Bagian Musik -->
+                <!-- Music Section -->
                 <div class="music-block">
-                    <h2>Popular Music</h2>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Popular Music</h2>
+                        <a href="music.html" style="color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-weight: bold; font-size: 0.9rem; letter-spacing: 1px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">VIEW ALL &rarr;</a>
+                    </div>
                     <div class="music-grid">
-                        <!-- Audio Player Lokal -->
+                        <!-- Local Audio Player -->
                         <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 450px;">
                             <h3 style="margin: 0; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.5px;">CORTIS
                                 (코르티스) 'REDRED'</h3>
@@ -212,9 +224,12 @@
                     </div>
                 </div>
 
-                <!-- Bagian Video -->
+                <!-- Video Section -->
                 <div class="video-block">
-                    <h2>Latest Music Videos</h2>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Latest Music Videos</h2>
+                        <a href="videos.html" style="color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-weight: bold; font-size: 0.9rem; letter-spacing: 1px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">VIEW ALL &rarr;</a>
+                    </div>
                     <div class="video-grid">
                         <div style="display: flex; flex-direction: column; gap: 10px;">
                             <h3 style="margin: 0; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.5px;">CORTIS
@@ -225,7 +240,7 @@
                                     poster="thumnails/thumnail 1.jpg">
                                     <source src="videos/YTDown.com_YouTube_Media_hOIY3OhvD94_001_1080p.mp4"
                                         type="video/mp4">
-                                    Browser kamu tidak mendukung pemutaran video.
+                                    Your browser does not support video playback.
                                 </video>
                             </div>
                         </div>
@@ -238,7 +253,7 @@
                                     poster="thumnails/thumnail 2.jpg">
                                     <source src="videos/YTDown.com_YouTube_Media_nCElUD0jvgo_001_1080p.mp4"
                                         type="video/mp4">
-                                    Browser kamu tidak mendukung pemutaran video.
+                                    Your browser does not support video playback.
                                 </video>
                             </div>
                         </div>
@@ -251,12 +266,37 @@
                                     poster="thumnails/thumbnail 3.jpg">
                                     <source src="videos/YTDown.com_YouTube_Media_kRpaqR5sbf0_001_1080p.mp4"
                                         type="video/mp4">
-                                    Browser kamu tidak mendukung pemutaran video.
+                                    Your browser does not support video playback.
                                 </video>
                             </div>
                         </div>
                     </div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- LATEST NOTICE SECTION -->
+            <div class="latest-notice-section" style="max-width: 1200px; width: 100%; margin: 60px auto 40px auto; padding: 0 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">
+                    <h2 style="font-family: 'Syne', sans-serif; font-size: 2rem; margin: 0; color: #fff;">LATEST NOTICE</h2>
+                    <a href="notice.html" style="color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-weight: bold; font-size: 0.9rem; letter-spacing: 1px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">VIEW ALL &rarr;</a>
+                </div>
+                
+                <a href="notice.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="notice-card" style="background: #111; border: 1px solid #333; border-radius: 8px; padding: 25px 30px; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s, transform 0.2s;" onmouseover="this.style.background='#1a1a1a'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#111'; this.style.transform='translateY(0)'">
+                        <div style="display: flex; flex-direction: column; gap: 10px; max-width: 80%;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="background: #e60000; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Birthday</span>
+                                <span style="color: #888; font-family: 'Inter', sans-serif; font-size: 0.9rem;">2026-06-15</span>
+                            </div>
+                            <h3 style="margin: 0; font-family: 'Oswald', sans-serif; font-size: 1.5rem; letter-spacing: 0.5px; color: #fff;">Happy Birthday JAMES</h3>
+                            <p style="margin: 0; color: #aaa; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Happy Birthday to JAMES, Leader and Main Vocalist of CORTIS! Let's celebrate this special day together by sending our warmest wishes and love.</p>
+                        </div>
+                        <div style="color: #555; font-size: 2rem; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#555'">
+                            &#10095;
+                        </div>
+                    </div>
+                </a>
             </div>
 
         </div>
@@ -281,7 +321,7 @@
             </a>
         </div>
         <div class="footer-bottom">
-            &copy; 2024 CORTIS OFFICIAL. PRIVACY | CONTACT
+            &copy; 2026 CORTIS OFFICIAL. PRIVACY | CONTACT | <a href="admin/index.php" style="color: inherit; text-decoration: none; opacity: 0.7;" title="Open AdminLTE Dashboard"><i class="fas fa-lock" style="font-size: 0.8em;"></i> ADMIN</a>
         </div>
     </footer>
 

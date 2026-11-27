@@ -335,7 +335,7 @@ footer {
 /* =======================================
    RESPONSIVE UNTUK DEVICE TABLET (Lebar layar di bawah 768px)
    ======================================= */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
     header {
         padding: 10px 20px;
     }
@@ -512,7 +512,7 @@ footer {
     color: #fff;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
     .side-indicator {
         display: none;
     }
@@ -552,10 +552,10 @@ footer {
 .dropdown-content::before {
     content: '';
     position: absolute;
-    top: -25px;
+    top: -10px;
     left: -20px;
     right: -20px;
-    height: 25px;
+    height: 10px;
     background: transparent;
 }
 
@@ -587,6 +587,7 @@ footer {
 @media screen and (max-width: 1024px) {
     .dropdown {
         flex-direction: column;
+        height: auto;
     }
     .dropdown-content {
         position: relative;

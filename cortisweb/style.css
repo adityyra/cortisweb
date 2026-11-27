@@ -195,10 +195,10 @@ header {
 .dropdown-content::before {
     content: '';
     position: absolute;
-    top: -25px; /* Cover a much larger gap area */
+    top: -10px; /* Cover a much larger gap area */
     left: -20px; /* Add horizontal forgiveness */
     right: -20px;
-    height: 25px;
+    height: 10px;
     background: transparent;
 }
 
@@ -253,7 +253,7 @@ header {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
     header {
         padding: 10px 20px;
     }
@@ -391,6 +391,12 @@ header {
 @media (max-width: 1200px) {
     .gallery-grid {
         column-count: 4;
+    }
+}
+
+@media (max-width: 1024px) {
+    .gallery-grid {
+        column-count: 3;
     }
 }
 
@@ -912,7 +918,7 @@ footer::before {
 /* ========================================================
    RESPONSIVE — MOBILE / HP (≤ 768px)
 ======================================================== */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .container {
         padding: 16px 5%;
         row-gap: 12px;
@@ -1022,6 +1028,7 @@ footer::before {
 @media screen and (max-width: 1024px) {
     .dropdown {
         flex-direction: column;
+        height: auto;
     }
     .dropdown-content {
         position: relative;
